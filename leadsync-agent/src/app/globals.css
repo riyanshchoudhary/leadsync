@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent-purple: #8b5cf6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  /* Keep functionality */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* --- STEALTH UI: HIDE SCROLLBAR & DEV OVERLAYS --- */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html,
+body,
+* {
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+/* Force Hide Next.js Dev Indicator Watermark */
+nextjs-portal {
+  display: none !important;
+}
+
+[data-nextjs-toast] {
+  display: none !important;
+}
+
+/* --- LAYERED BACKGROUND ARCHITECTURE --- */
+
+/* Vignette Overlay: 
+   Softens the edges to focus eyes on the LeadSync UI.
+*/
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at center, transparent 0%, rgba(10, 10, 10, 0.5) 100%);
+  pointer-events: none;
+}
+
+/* --- COMPONENTS --- */
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Result Card Pulse Effect */
+.result-active {
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+/* --- TYPOGRAPHY & SELECTION --- */
+
+/* Makes text look "crisper" on high-res displays - Essential for US Startup pitches */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Professional Selection Color (Purple glow instead of default blue) */
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: #ffffff;
+}
+
+/* --- ANIMATION PRIMERS --- */
+
+/* Native smooth scrolling is disabled because we use a custom 6-second JS requestAnimationFrame loop */
+html {
+  scroll-behavior: auto;
+}
+
+/* Ensure images/icons don't look blurry when scaled */
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Custom Keyframes for that 'Data Fetching' pulse you might use in the scanner */
+@keyframes tech-pulse {
+  0% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.4;
+  }
+}
+
+.animate-scanning {
+  animation: tech-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
