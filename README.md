@@ -2,7 +2,7 @@
 
 AI-powered startup analyzer that identifies high-impact improvements, AI integration opportunities, and conversion gaps.
 
-## 🚀 What this does
+## What this does
 
 LeadSync analyzes startup websites and generates actionable insights like:
 
@@ -15,7 +15,7 @@ Instead of sending generic outreach, you can approach startups with **real insig
 
 ---
 
-## 💡 Why this matters
+## 💡 Why this matters???
 
 Most freelancers say:
 > “I can build something for you”
@@ -27,7 +27,7 @@ LeadSync lets you say:
 
 ---
 
-## 🧠 Core Idea
+## Core Idea
 
 Enter a startup URL →  
 Get a technical + strategic breakdown →  
@@ -35,7 +35,7 @@ Use it to pitch meaningful improvements
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 - Next.js
 - React
@@ -52,7 +52,7 @@ Use it to pitch meaningful improvements
 
 ---
 
-## 📌 Use Case
+## Use Case
 
 - Startup outreach  
 - Freelance client acquisition  
@@ -61,7 +61,7 @@ Use it to pitch meaningful improvements
 
 ---
 
-## 🚧 Future Improvements
+## Future Improvements
 
 - Real-time AI analysis (OpenAI integration)
 - Scoring system (Impact / Effort)
@@ -70,6 +70,6 @@ Use it to pitch meaningful improvements
 
 ---
 
-## 👤 Author
+## Author
 
 Built by Riyansh Choudhary
